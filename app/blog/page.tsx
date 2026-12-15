@@ -2,6 +2,7 @@ import { BookOpen, Rss } from 'lucide-react';
 import { PostCard } from '@/components/ui/PostCard';
 import { getAllPosts } from '@/lib/posts.server';
 import { createPageMetadata } from '@/lib/metadata';
+import { Reveal } from '@/components/ui/Reveal';
 import styles from '@/components/ui/BlogIndex.module.css';
 
 const pageMetadata = createPageMetadata({
@@ -22,7 +23,7 @@ export default function BlogIndexPage() {
   return (
     <section className={styles.page}>
       <div className="container">
-        <header className={styles.header}>
+        <Reveal className={styles.header}>
           <div>
             <span className={styles.kicker}>Notas da jornada</span>
             <h1>O que eu aprendi <span>no caminho.</span></h1>
@@ -42,12 +43,14 @@ export default function BlogIndexPage() {
               </div>
             )}
           </div>
-        </header>
+        </Reveal>
 
         {posts.length > 0 ? (
           <div className={styles.list}>
             {posts.map((post, index) => (
-              <PostCard key={post.slug} post={post} featured={index === 0} />
+              <Reveal key={post.slug} delay={Math.min(index, 5) * 0.08}>
+                <PostCard post={post} featured={index === 0} />
+              </Reveal>
             ))}
           </div>
         ) : (

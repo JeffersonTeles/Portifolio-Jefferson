@@ -3,10 +3,8 @@ import { Space_Grotesk, Geist, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { siteConfig } from '@/config/site';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
+import { LayoutChrome } from '@/components/LayoutChrome';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
-import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { MotionProvider } from '@/components/ui/MotionProvider';
 
 const spaceGrotesk = Space_Grotesk({
@@ -127,11 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <MotionProvider>
           <ThemeProvider>
-            <ScrollProgress />
-            <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
-            <Navbar />
-            <main id="conteudo">{children}</main>
-            <Footer />
+            <LayoutChrome>{children}</LayoutChrome>
           </ThemeProvider>
         </MotionProvider>
       </body>

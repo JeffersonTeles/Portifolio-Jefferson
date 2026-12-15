@@ -128,13 +128,37 @@ export function DepthProjectCarousel({ projects }: DepthProjectCarouselProps) {
                 transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.16, 1, 0.3, 1] }}
               >
                 <span className={styles.cardImage}>
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 82vw, (max-width: 900px) 68vw, 720px"
-                    priority={index === 0}
-                  />
+                  {project.video && !reduceMotion ? (
+                    <>
+                      <Image
+                        src={project.image}
+                        alt=""
+                        fill
+                        aria-hidden
+                        sizes="(max-width: 640px) 82vw, (max-width: 900px) 68vw, 720px"
+                        style={{ objectFit: 'cover', filter: 'blur(18px) brightness(0.45)', transform: 'scale(1.12)' }}
+                      />
+                      <video
+                        src={project.video}
+                        poster={project.image}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-label={project.imageAlt}
+                        style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%', objectFit: 'contain' }}
+                      />
+                    </>
+                  ) : (
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      sizes="(max-width: 640px) 82vw, (max-width: 900px) 68vw, 720px"
+                      priority={index === 0}
+                    />
+                  )}
                 </span>
                 <span className={styles.cardShade} aria-hidden />
                 <span className={styles.cardIndex}>{String(index + 1).padStart(2, '0')}</span>

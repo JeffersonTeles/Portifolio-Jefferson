@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Github, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { ContactForm } from '@/components/ui/ContactForm';
 import { ResumeLink } from '@/components/ui/ResumeLink';
+import { Reveal } from '@/components/ui/Reveal';
 import { siteConfig } from '@/config/site';
 import { createPageMetadata } from '@/lib/metadata';
 import styles from '@/components/ui/ContactForm.module.css';
@@ -37,19 +38,20 @@ export default function ContactPage() {
   return (
     <section className={styles.page}>
       <div className="container">
-        <header className={styles.header}>
+        <Reveal className={styles.header}>
           <span className={styles.kicker}>Contato</span>
           <h1>Vamos tornar uma ideia mais clara.</h1>
           <p>
             Tem um problema de interface, uma dúvida sobre um projeto ou apenas uma pergunta
             sobre a trajetória? Escolha um canal ou escreva pelo formulário.
           </p>
-        </header>
+        </Reveal>
 
         <div className={styles.layout}>
           <aside>
             <div className={styles.contactList}>
-              {contacts.map(({ label, value, href, Icon }) => (
+              {contacts.map(({ label, value, href, Icon }, index) => (
+                <Reveal key={label} delay={index * 0.08}>
                 <a
                   className={styles.contactRow}
                   key={label}
@@ -64,24 +66,27 @@ export default function ContactPage() {
                   </div>
                   <MessageCircle size={15} aria-hidden />
                 </a>
+                </Reveal>
               ))}
             </div>
+            <Reveal delay={0.25}>
             <div className={styles.location}>
               <MapPin size={16} aria-hidden />
               <strong>Cascavel, Paraná</strong>
               <span>Projetos e oportunidades podem ser conversados por aqui.</span>
             </div>
+            </Reveal>
             <ResumeLink className="btn btn--ghost" label="Baixar currículo em PDF" />
             <p className={styles.location}>
               Prefere começar pelo contexto? <Link href="/about" className="link-underline">Conheça a trajetória</Link>.
             </p>
           </aside>
 
-          <div className={styles.formPanel}>
+          <Reveal delay={0.2} className={styles.formPanel}>
             <h2>Escreva uma mensagem.</h2>
             <p>Os campos marcados são necessários para que eu consiga responder.</p>
             <ContactForm />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

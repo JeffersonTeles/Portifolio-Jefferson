@@ -26,7 +26,7 @@ const job = (title, period) =>
 const body = [
   p("Jefferson Teles de Oliveira", "Title"),
   p("Estágio em Desenvolvimento | Desenvolvedor Júnior | Analista de Sistemas | Infraestrutura de TI", "Subtitle"),
-  p("Cascavel/PR | (44) 99927-7915 | jeffersontelesdeoliveira@gmail.com | linkedin.com/in/jeffersonteless | github.com/JeffersonTeles | portifolio-jefferson-phi.vercel.app", "Contact"),
+  p("Cascavel/PR | (44) 99927-7915 | jeffersontelesdeoliveira@gmail.com | linkedin.com/in/jeffersonteless | github.com/JeffersonTeles | jeffersonteles.vercel.app", "Contact"),
   heading("RESUMO"),
   p("Profissional de tecnologia com 6 anos de base prática em suporte, redes, Linux, hardware e automação. Cursa Engenharia de Software no Centro Universitário FAG, com conclusão prevista para novembro de 2026. Atua em suporte N2 para sistema fiscal SaaS, com média de 8 tickets/dia, e desenvolve projetos com React, Node.js, Supabase, JavaScript, Flutter/Dart e automações. Busca oportunidade como estagiário ou desenvolvedor júnior, com abertura também para análise de sistemas e infraestrutura."),
   heading("COMPETÊNCIAS TÉCNICAS"),

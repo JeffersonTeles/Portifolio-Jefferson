@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Github, Linkedin, Mail, Rss, Terminal } from 'lucide-react';
 import { ResumeLink } from '@/components/ui/ResumeLink';
+import { Reveal } from '@/components/ui/Reveal';
 import { siteConfig } from '@/config/site';
 import styles from './Layout.module.css';
 
@@ -17,7 +18,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <div className={styles.footerMain}>
+        <Reveal className={styles.footerMain}>
           <div className={styles.footerIdentity}>
             <div className={styles.footerTitle}>
               <span className={styles.footerMark}><Terminal size={15} aria-hidden /></span>
@@ -58,7 +59,7 @@ export function Footer() {
               ))}
             </ul>
           </div>
-        </div>
+        </Reveal>
 
         <div className={styles.footerBottom}>
           <p>© {year} {siteConfig.name}</p>

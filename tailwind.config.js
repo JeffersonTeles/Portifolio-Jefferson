@@ -6,6 +6,7 @@ module.exports = {
     "./src/**/*.css",
     "./src/**/*.tsx",
   ],
+  darkMode: ["selector", '[data-theme="dark"]'],
   theme: {
     extend: {
       colors: {

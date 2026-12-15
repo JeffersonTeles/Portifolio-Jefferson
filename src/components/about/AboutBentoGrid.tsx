@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal';
 import styles from './About.module.css';
 
 const principles = [
@@ -31,35 +32,37 @@ export function AboutBentoGrid() {
   return (
     <>
       <section className={styles.section} aria-labelledby="base-title">
-        <header className={styles.sectionHeader}>
+        <Reveal className={styles.sectionHeader}>
           <h2 id="base-title">Competências técnicas.</h2>
           <p>
             O que uso no dia a dia e nos projetos, agrupado por área.
           </p>
-        </header>
+        </Reveal>
         <div className={styles.techList}>
           {tools.map((tool, index) => (
-            <div className={styles.techItem} key={tool.label}>
+            <Reveal className={styles.techItem} key={tool.label} delay={index * 0.06}>
               <span className={styles.techIndex}>{String(index + 1).padStart(2, '0')}</span>
               <h3>{tool.label}</h3>
               <p>{tool.detail}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="principles-title">
-        <header className={styles.sectionHeader}>
+        <Reveal className={styles.sectionHeader}>
           <h2 id="principles-title">Como gosto de trabalhar.</h2>
           <p>Princípios pequenos para manter as decisões grandes coerentes.</p>
-        </header>
+        </Reveal>
         <div className={styles.principles}>
-          {principles.map((principle) => (
-            <article className={styles.principle} key={principle.number}>
+          {principles.map((principle, index) => (
+            <Reveal key={principle.number} delay={index * 0.12}>
+            <article className={styles.principle}>
               <span className={styles.principleIndex}>{principle.number}</span>
               <h3>{principle.title}</h3>
               <p>{principle.description}</p>
             </article>
+            </Reveal>
           ))}
         </div>
       </section>

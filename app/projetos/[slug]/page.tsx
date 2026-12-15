@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, getProjectSlugs } from '@/config/projects';
 import { ProjectFlipCard } from '@/components/projects/ProjectFlipCard';
+import { Reveal } from '@/components/ui/Reveal';
 import styles from '@/components/projects/Projects.module.css';
 
 type Params = { slug: string };
@@ -49,7 +50,7 @@ export default async function ProjectCasePage({ params }: { params: Promise<Para
           <ArrowLeft size={15} aria-hidden /> Voltar para projetos
         </Link>
 
-        <header className={styles.caseHeader}>
+        <Reveal className={styles.caseHeader}>
           <div>
             <span className={styles.caseKicker}>{project.category}</span>
             <h1>{project.title}</h1>
@@ -80,11 +81,13 @@ export default async function ProjectCasePage({ params }: { params: Promise<Para
               )}
             </div>
           </div>
-        </header>
+        </Reveal>
 
-        <ProjectFlipCard project={project} />
+        <Reveal delay={0.1}>
+          <ProjectFlipCard project={project} />
+        </Reveal>
 
-        <div className={styles.caseContent}>
+        <Reveal delay={0.2} className={styles.caseContent}>
           <div>
             <h2>O que o projeto reúne.</h2>
             <div className={styles.caseHighlights}>
@@ -132,7 +135,7 @@ export default async function ProjectCasePage({ params }: { params: Promise<Para
               </a>
             )}
           </aside>
-        </div>
+        </Reveal>
       </div>
     </article>
   );

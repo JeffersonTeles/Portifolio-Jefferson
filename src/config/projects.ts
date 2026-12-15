@@ -7,6 +7,7 @@ export type PortfolioProject = {
   description: string;
   image: string;
   imageAlt: string;
+  video?: string;
   tags: string[];
   url: string;
   repository?: string;
@@ -19,6 +20,30 @@ export type PortfolioProject = {
 };
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    slug: 'familia-do-lustro',
+    title: 'Studio Família do Lustro',
+    category: 'Site animado & Motion Reels',
+    description:
+      'Site institucional de estética automotiva com fotos reais do estúdio, animações responsivas e vídeo motion 3D para Reels.',
+    image: '/screenshot-familia-do-lustro.png',
+    imageAlt: 'Screenshot real do site Studio Família do Lustro',
+    video: '/video-familia-do-lustro.mp4',
+    tags: ['HTML/CSS/JS', 'GSAP', 'Motion 3D'],
+    url: 'https://familia-do-lustro.vercel.app',
+    kind: 'site',
+    role: 'Design, desenvolvimento completo, otimização mobile e produção do vídeo motion.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'Lenis', 'WebP', 'Vercel'],
+    problem:
+      'Transformar o perfil do Instagram do estúdio em um site rápido, fluido no celular e com identidade real para converter clientes no WhatsApp.',
+    highlights: [
+      'Cards de serviços com fotos reais escurecidas ao fundo e brilho interativo',
+      'Galeria horizontal no desktop e carrossel de toque no celular',
+      'Menu fullscreen animado, barra de progresso e entrada sem saltos',
+      'Vídeo motion 3D (9:16) criado sob medida para divulgação em Reels',
+    ],
+    codeNote: 'Site em produção na Vercel com Open Graph e favicon personalizados.',
+  },
   {
     slug: 'telesseg',
     title: 'TELESSEG',
@@ -49,6 +74,7 @@ export const portfolioProjects: PortfolioProject[] = [
       'Sistema web fullstack do meu TCC para acompanhar trilhas, cursos e certificados docentes, com foco em leitura sem distrações.',
     image: '/screenshot-maestria.png',
     imageAlt: 'Screenshot real do dashboard da plataforma Maestria Docente',
+    video: '/video-maestria.mp4',
     tags: ['Fullstack', 'TCC', 'Supabase'],
     url: 'https://projeto-maestria-vercel.vercel.app',
     kind: 'platform',
@@ -71,6 +97,7 @@ export const portfolioProjects: PortfolioProject[] = [
       'Site do meu casamento, com convite, confirmação de presença e um painel de organização para os noivos.',
     image: '/screenshot-casamento.png',
     imageAlt: 'Screenshot real da página de casamento Jefferson e Beatriz',
+    video: '/video-casamento.mp4',
     tags: ['Supabase', 'RSVP', 'Vercel'],
     url: 'https://casamento-ten-rho.vercel.app',
     kind: 'site',

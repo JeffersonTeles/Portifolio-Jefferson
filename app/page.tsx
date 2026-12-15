@@ -1,5 +1,6 @@
 import { CyberHero } from '@/components/home/CyberHero';
 import { Capabilities } from '@/components/home/Capabilities';
+import { DevelopmentActivity } from '@/components/home/DevelopmentActivity';
 import { ContactBanner } from '@/components/home/ContactBanner';
 import { Journey } from '@/components/home/Journey';
 import { ProjectBento } from '@/components/home/ProjectBento';
@@ -19,6 +20,7 @@ export default function HomePage() {
       <CyberHero />
       <Journey />
       <ProjectBento />
+      <DevelopmentActivity />
       <SkillsTerminal />
       <Capabilities />
       <ContactBanner />

@@ -1,5 +1,5 @@
 const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '');
-const fallbackUrl = 'https://portifolio-jefferson-phi.vercel.app';
+const fallbackUrl = 'https://jeffersonteles.vercel.app';
 
 export const siteConfig = {
   url: configuredUrl || fallbackUrl,

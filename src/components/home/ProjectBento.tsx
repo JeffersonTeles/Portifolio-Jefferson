@@ -5,26 +5,28 @@ import Image from 'next/image';
 import { portfolioProjects } from '@/config/projects';
 import { MagneticTiltCard } from '@/components/ui/MagneticTiltCard';
 import { HudLabel } from '@/components/ui/HudLabel';
+import { Reveal } from '@/components/ui/Reveal';
 
 export function ProjectBento() {
   return (
     <section id="projetos" className="px-6 py-24">
       <div className="container mx-auto max-w-6xl">
-        <div className="mb-10 flex flex-col gap-3">
+        <Reveal className="mb-10 flex flex-col gap-3">
           <HudLabel>Projetos</HudLabel>
           <h2 className="font-display text-3xl font-semibold md:text-4xl">Trabalho em produção</h2>
-        </div>
+        </Reveal>
         <div className="grid gap-6 md:grid-cols-2">
-          {portfolioProjects.map((project) => (
-            <Link key={project.slug} href={`/projetos/${project.slug}`} className="block">
+          {portfolioProjects.map((project, index) => (
+            <Reveal key={project.slug} delay={index * 0.1}>
+            <Link href={`/projetos/${project.slug}`} className="block">
               <MagneticTiltCard className="glass overflow-hidden rounded-xl">
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#090807]">
                   <Image
                     src={project.image}
                     alt={project.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-col gap-2 p-5">
@@ -43,6 +45,7 @@ export function ProjectBento() {
                 </div>
               </MagneticTiltCard>
             </Link>
+            </Reveal>
           ))}
         </div>
       </div>

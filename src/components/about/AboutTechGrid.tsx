@@ -1,19 +1,21 @@
 import { experience, profile } from '@/config/profile';
+import { Reveal } from '@/components/ui/Reveal';
 import styles from './About.module.css';
 
 export function AboutTechGrid() {
   return (
     <section className={styles.section} aria-labelledby="trajetoria-title">
-      <header className={styles.sectionHeader}>
+      <Reveal className={styles.sectionHeader}>
         <h2 id="trajetoria-title">Experiência profissional.</h2>
         <p>
           Do suporte presencial à automação e ao suporte N2 em SaaS. Cada etapa trouxe uma forma
           mais prática de diagnosticar problemas e explicá-los com clareza.
         </p>
-      </header>
+      </Reveal>
       <div className={styles.timeline}>
-        {experience.map((item) => (
-          <article className={styles.timelineItem} key={`${item.company}-${item.period}`}>
+        {experience.map((item, index) => (
+          <Reveal key={`${item.company}-${item.period}`} delay={index * 0.1}>
+          <article className={styles.timelineItem}>
             <time>{item.period}</time>
             <div>
               <h3>{item.role}</h3>
@@ -28,8 +30,10 @@ export function AboutTechGrid() {
               </ul>
             </div>
           </article>
+          </Reveal>
         ))}
       </div>
+      <Reveal delay={0.2}>
       <div className={styles.studyNote}>
         <span>Formação</span>
         <strong>
@@ -37,6 +41,7 @@ export function AboutTechGrid() {
         </strong>
         <span>{profile.education.expected}</span>
       </div>
+      </Reveal>
     </section>
   );
 }

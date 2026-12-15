@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import DotField from '@/components/kokonutui/dot-field';
 import { ResumeLink } from '@/components/ui/ResumeLink';
 import { HudLabel } from '@/components/ui/HudLabel';
 import { profile } from '@/config/profile';
@@ -25,7 +26,16 @@ export function CyberHero() {
 
   return (
     <section className="relative overflow-hidden px-6 py-24 md:py-32">
-      <div className="container mx-auto max-w-6xl">
+      <div aria-hidden="true" className="absolute inset-0">
+        <DotField
+          className="h-full w-full !min-h-0 !bg-transparent !text-accent"
+          seed={11}
+          spacing={18}
+        >
+          {null}
+        </DotField>
+      </div>
+      <div className="container relative z-10 mx-auto max-w-6xl">
         <motion.div
           variants={reduceMotion ? undefined : container}
           initial={reduceMotion ? false : 'hidden'}

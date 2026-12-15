@@ -28,14 +28,41 @@ export function ProjectFlipCard({ project }: ProjectFlipCardProps) {
           transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 180, damping: 24 }}
         >
           <div className={`${styles.face} ${styles.front}`} aria-hidden={flipped}>
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 1160px"
-            />
-            <span className={styles.frontLabel}>Screenshot real</span>
+            {project.video && !reduceMotion ? (
+              <>
+                <Image
+                  src={project.image}
+                  alt=""
+                  fill
+                  aria-hidden
+                  priority
+                  sizes="(max-width: 900px) 100vw, 1160px"
+                  style={{ objectFit: 'cover', filter: 'blur(20px) brightness(0.45)', transform: 'scale(1.1)' }}
+                />
+                <video
+                  src={project.video}
+                  poster={project.image}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  aria-label={project.imageAlt}
+                  style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%', objectFit: 'contain' }}
+                />
+                <span className={styles.frontLabel}>Motion em produção</span>
+              </>
+            ) : (
+              <>
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 1160px"
+                />
+                <span className={styles.frontLabel}>Screenshot real</span>
+              </>
+            )}
           </div>
           <div className={`${styles.face} ${styles.back}`} aria-hidden={!flipped}>
             <span className={styles.backLabel}>Stack e papel</span>

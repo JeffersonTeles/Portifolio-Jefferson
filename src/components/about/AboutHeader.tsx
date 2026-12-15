@@ -2,10 +2,12 @@ import Link from 'next/link';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { ResumeLink } from '@/components/ui/ResumeLink';
+import { Reveal } from '@/components/ui/Reveal';
 import styles from './About.module.css';
 
 export function AboutHeader() {
   return (
+    <Reveal>
     <header className={styles.hero}>
       <div className={styles.identity}>
         <span className={styles.kicker}>Sobre Jefferson Teles</span>
@@ -39,5 +41,6 @@ export function AboutHeader() {
         </div>
       </div>
     </header>
+    </Reveal>
   );
 }

@@ -1,4 +1,8 @@
+'use client';
+
 import { experience, profile } from '@/config/profile';
+import { Reveal } from '@/components/ui/Reveal';
+import { CountUp } from '@/components/ui/CountUp';
 import styles from './Home.module.css';
 
 export function Journey() {
@@ -6,7 +10,7 @@ export function Journey() {
     <section id="percurso" className={styles.journeySection}>
       <div className="container">
         <div className={styles.journeyLayout}>
-          <header className={styles.journeyIntro}>
+          <Reveal className={styles.journeyIntro}>
             <h2>Experiência em suporte, redes e automação.</h2>
             <p>
               Seis anos de prática diagnosticando problemas em hardware, redes, automação e, agora,
@@ -19,21 +23,23 @@ export function Journey() {
               </strong>
               <span>{profile.education.expected}</span>
             </div>
-          </header>
+          </Reveal>
           <div className={styles.journeyRail}>
             {experience.map((item, index) => (
-              <article className={styles.journeyItem} key={`${item.company}-${item.period}`}>
-                <div className={styles.journeyMarker}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                </div>
-                <div>
-                  <time>{item.period}</time>
-                  <h3>{item.role}</h3>
-                  <p>
-                    <strong>{item.company}</strong> · {item.summary}
-                  </p>
-                </div>
-              </article>
+              <Reveal key={`${item.company}-${item.period}`} delay={index * 0.1}>
+                <article className={styles.journeyItem}>
+                  <div className={styles.journeyMarker}>
+                    <CountUp value={index + 1} />
+                  </div>
+                  <div>
+                    <time>{item.period}</time>
+                    <h3>{item.role}</h3>
+                    <p>
+                      <strong>{item.company}</strong> · {item.summary}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { HudLabel } from '@/components/ui/HudLabel';
+import { Reveal } from '@/components/ui/Reveal';
 
 const skillGroups = [
   { label: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'] },
@@ -15,6 +16,7 @@ export function SkillsTerminal() {
           <HudLabel>Skills</HudLabel>
           <h2 className="font-display text-3xl font-semibold md:text-4xl">Stack técnico</h2>
         </div>
+        <Reveal>
         <div className="glass rounded-xl p-6 font-mono text-sm">
           <div className="mb-4 flex items-center gap-2 text-muted">
             <span className="h-2 w-2 rounded-full bg-accent" />
@@ -38,6 +40,7 @@ export function SkillsTerminal() {
             ))}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -101,6 +101,7 @@
 .heroSecondaryLink,
 .textLink,
 .externalLink {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -108,7 +109,30 @@
   color: var(--color-text);
   font-size: 0.86rem;
   font-weight: 500;
+  text-decoration: none;
   transition: color var(--transition-fast), gap var(--transition-fast);
+}
+
+.heroSecondaryLink::after,
+.textLink::after,
+.externalLink::after {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  height: 1px;
+  background: var(--color-accent);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition-base);
+}
+
+.heroSecondaryLink:hover::after,
+.textLink:hover::after,
+.externalLink:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .heroSecondaryLink:hover,
@@ -302,7 +326,27 @@
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: 1.5rem;
-  padding: 0 0 3.25rem;
+  padding: 0.75rem 0 3.25rem;
+  margin: -0.75rem 0;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-base);
+}
+
+.journeyItem:hover {
+  background: var(--color-surface-1);
+}
+
+.journeyItem:hover .journeyMarker {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.journeyItem:hover .journeyMarker span {
+  color: var(--color-bg);
+}
+
+.journeyItem:hover h3 {
+  color: var(--color-accent);
 }
 
 .journeyItem:last-child {
@@ -337,6 +381,7 @@
   font-size: clamp(1.35rem, 2.4vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.04em;
+  transition: color var(--transition-fast);
 }
 
 .journeyItem p {
@@ -623,8 +668,24 @@
   grid-template-columns: 2rem minmax(0, 1fr) minmax(8rem, 0.45fr);
   align-items: start;
   gap: 1.5rem;
-  padding: 1.8rem 0;
+  padding: 1.8rem 0.75rem;
+  margin: 0 -0.75rem;
   border-bottom: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+.practiceItem:hover {
+  background: var(--color-surface-1);
+  transform: translateX(0.25rem);
+}
+
+.practiceItem:hover .practiceNumber {
+  color: var(--color-text);
+}
+
+.practiceItem:hover h3 {
+  color: var(--color-accent);
 }
 
 .practiceNumber {

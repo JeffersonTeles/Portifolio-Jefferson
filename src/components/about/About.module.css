@@ -90,7 +90,23 @@
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);
   gap: 1.5rem;
-  padding: 0 0 2.5rem;
+  padding: 0.75rem 0 2.5rem;
+  margin: -0.75rem 0;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-base);
+}
+
+.timelineItem:hover {
+  background: var(--color-surface-1);
+}
+
+.timelineItem:hover::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.timelineItem:hover h3 {
+  color: var(--color-accent);
 }
 
 .timelineItem:last-child {
@@ -119,6 +135,7 @@
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.03em;
+  transition: color var(--transition-fast);
 }
 
 .timelineItem p {
@@ -168,8 +185,22 @@
   display: grid;
   grid-template-columns: 2.5rem minmax(10rem, 0.7fr) minmax(0, 1.3fr);
   gap: 1.5rem;
-  padding: 1.35rem 0;
+  padding: 1.35rem 0.75rem;
+  margin: 0 -0.75rem;
   border-bottom: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+.techItem:hover,
+.principle:hover {
+  background: var(--color-surface-1);
+  transform: translateX(0.25rem);
+}
+
+.techItem:hover .techIndex,
+.principle:hover .principleIndex {
+  color: var(--color-text);
 }
 
 .techIndex,

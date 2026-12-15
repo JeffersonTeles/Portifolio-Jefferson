@@ -1,3 +1,7 @@
+'use client';
+
+import { Reveal } from '@/components/ui/Reveal';
+import { CountUp } from '@/components/ui/CountUp';
 import styles from './Home.module.css';
 
 const practice = [
@@ -26,25 +30,29 @@ export function Capabilities() {
     <section id="metodo" className={styles.practiceSection}>
       <div className="container">
         <div className={styles.practiceLayout}>
-          <header className={styles.practiceIntro}>
+          <Reveal className={styles.practiceIntro}>
             <h2>O que eu trago para a interface.</h2>
             <p>
               A base vem de suporte, redes e automação. O frontend é o espaço onde transformo
               esse contexto em algo mais claro de usar e mais fácil de manter.
             </p>
-          </header>
+          </Reveal>
           <div className={styles.practiceList}>
-            {practice.map((item) => (
-              <article className={styles.practiceItem} key={item.number}>
-                <span className={styles.practiceNumber}>{item.number}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-                <div className={styles.practiceTags}>
-                  {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
-                </div>
-              </article>
+            {practice.map((item, index) => (
+              <Reveal key={item.number} delay={index * 0.12}>
+                <article className={styles.practiceItem}>
+                  <span className={styles.practiceNumber}>
+                    <CountUp value={Number(item.number)} delay={index * 120} />
+                  </span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                  <div className={styles.practiceTags}>
+                    {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
