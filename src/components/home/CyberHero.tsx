@@ -1,11 +1,14 @@
 'use client';
 
+import { useState, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import DotField from '@/components/kokonutui/dot-field';
 import { ResumeLink } from '@/components/ui/ResumeLink';
 import { HudLabel } from '@/components/ui/HudLabel';
+import { KineticHeadline } from '@/components/ui/KineticHeadline';
+import { Magnetic } from '@/components/ui/Magnetic';
 import { profile } from '@/config/profile';
 
 const container = {
@@ -23,9 +26,23 @@ const item = {
 
 export function CyberHero() {
   const reduceMotion = useReducedMotion();
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 40, active: false });
+
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setSpotlight({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
+  };
 
   return (
-    <section className="relative overflow-hidden px-6 py-24 md:py-32">
+    <section
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
+      className="relative overflow-hidden px-6 py-24 md:py-32"
+    >
       <div aria-hidden="true" className="absolute inset-0">
         <DotField
           className="h-full w-full !min-h-0 !bg-transparent !text-accent"
@@ -34,6 +51,13 @@ export function CyberHero() {
         >
           {null}
         </DotField>
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+          style={{
+            opacity: spotlight.active ? 1 : 0.45,
+            background: `radial-gradient(520px circle at ${spotlight.x}% ${spotlight.y}%, rgba(99, 102, 241, 0.14), transparent 65%)`,
+          }}
+        />
       </div>
       <div className="container relative z-10 mx-auto max-w-6xl">
         <motion.div
@@ -49,7 +73,9 @@ export function CyberHero() {
           >
             Jefferson Teles
             <br />
-            <span className="text-accent">Software Engineer</span>
+            <span className="text-accent">
+              <KineticHeadline text="Software Engineer" />
+            </span>
           </motion.h1>
           <motion.p
             variants={reduceMotion ? undefined : item}
@@ -72,9 +98,11 @@ export function CyberHero() {
             variants={reduceMotion ? undefined : item}
             className="flex flex-wrap items-center gap-4"
           >
-            <a href="#projetos" className="btn btn--primary">
-              Ver meu trabalho <ArrowDownRight size={16} aria-hidden />
-            </a>
+            <Magnetic strength={0.2}>
+              <a href="#projetos" className="btn btn--primary btn-shimmer">
+                Ver meu trabalho <ArrowDownRight size={16} aria-hidden />
+              </a>
+            </Magnetic>
             <ResumeLink className="btn btn--ghost" />
             <Link href="/about" className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent">
               Sobre Jefferson <ArrowRight size={15} aria-hidden />

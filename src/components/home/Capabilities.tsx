@@ -2,6 +2,7 @@
 
 import { Reveal } from '@/components/ui/Reveal';
 import { CountUp } from '@/components/ui/CountUp';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import styles from './Home.module.css';
 
 const practice = [
@@ -40,7 +41,8 @@ export function Capabilities() {
           <div className={styles.practiceList}>
             {practice.map((item, index) => (
               <Reveal key={item.number} delay={index * 0.12}>
-                <article className={styles.practiceItem}>
+                <SpotlightCard className="rounded-xl transition-transform duration-300 hover:-translate-y-1">
+                  <article className={styles.practiceItem}>
                   <span className={styles.practiceNumber}>
                     <CountUp value={Number(item.number)} delay={index * 120} />
                   </span>
@@ -52,6 +54,7 @@ export function Capabilities() {
                     {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
                   </div>
                 </article>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>

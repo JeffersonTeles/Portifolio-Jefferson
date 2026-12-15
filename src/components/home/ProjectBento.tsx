@@ -1,11 +1,52 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { portfolioProjects } from '@/config/projects';
 import { MagneticTiltCard } from '@/components/ui/MagneticTiltCard';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { HudLabel } from '@/components/ui/HudLabel';
 import { Reveal } from '@/components/ui/Reveal';
+
+function ProjectMedia({
+  image,
+  imageAlt,
+  video,
+}: {
+  image: string;
+  imageAlt: string;
+  video?: string;
+}) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <div
+      onMouseEnter={() => video && setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="relative aspect-[16/10] w-full overflow-hidden bg-[#090807]"
+    >
+      <Image
+        src={image}
+        alt={imageAlt}
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        className="object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      {video && hovered && (
+        <video
+          src={video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label={imageAlt}
+          className="absolute inset-0 z-10 h-full w-full object-cover"
+        />
+      )}
+    </div>
+  );
+}
 
 export function ProjectBento() {
   return (
@@ -18,17 +59,14 @@ export function ProjectBento() {
         <div className="grid gap-6 md:grid-cols-2">
           {portfolioProjects.map((project, index) => (
             <Reveal key={project.slug} delay={index * 0.1}>
-            <Link href={`/projetos/${project.slug}`} className="block">
-              <MagneticTiltCard className="glass overflow-hidden rounded-xl">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#090807]">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+            <Link href={`/projetos/${project.slug}`} className="group block">
+              <SpotlightCard className="rounded-xl">
+                <MagneticTiltCard className="glass overflow-hidden rounded-xl">
+                  <ProjectMedia
+                    image={project.image}
+                    imageAlt={project.imageAlt}
+                    video={project.video}
                   />
-                </div>
                 <div className="flex flex-col gap-2 p-5">
                   <h3 className="font-display text-xl font-semibold">{project.title}</h3>
                   <p className="text-sm text-muted">{project.description}</p>
@@ -44,6 +82,7 @@ export function ProjectBento() {
                   </div>
                 </div>
               </MagneticTiltCard>
+              </SpotlightCard>
             </Link>
             </Reveal>
           ))}
