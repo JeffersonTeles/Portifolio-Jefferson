@@ -2,7 +2,7 @@
 
 Portfólio de Jefferson Teles construído com Next.js App Router, TypeScript, CSS nativo e MDX. A interface usa um sistema visual editorial com contraste claro, um único acento laranja e movimento reservado para a narrativa principal.
 
-![Preview do Portfólio](.github/preview.png)
+![Preview do Portfólio](.github/preview.gif)
 
 ## Rodar localmente
 
